@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,23 +9,28 @@ using financialApi.Application.Repositories;
 
 namespace financialApi.Application.UseCases.Invoices;
 
-public class GetInvoiceSummaryUseCase : IGetInvoiceSummaryUseCase
+public class GetResidentInvoiceSummariesUseCase : IGetResidentInvoiceSummariesUseCase
 {
     private readonly IInvoiceReadRepository _invoiceReadRepository;
 
-    public GetInvoiceSummaryUseCase(IInvoiceReadRepository invoiceReadRepository)
+    public GetResidentInvoiceSummariesUseCase(IInvoiceReadRepository invoiceReadRepository)
     {
         _invoiceReadRepository = invoiceReadRepository;
     }
 
-    public async Task<OperationResult<IReadOnlyCollection<InvoiceSummaryDto>>> ExecuteAsync(InvoiceSummaryFilterDto filter, CancellationToken cancellationToken = default)
+    public async Task<OperationResult<IReadOnlyCollection<InvoiceSummaryDto>>> ExecuteAsync(Guid residentId, InvoiceSummaryFilterDto filter, CancellationToken cancellationToken = default)
     {
+        if (residentId == Guid.Empty)
+        {
+            return OperationResult<IReadOnlyCollection<InvoiceSummaryDto>>.Failure("El identificador del residente es obligatorio.");
+        }
+
         if (filter is null)
         {
             return OperationResult<IReadOnlyCollection<InvoiceSummaryDto>>.Failure("El filtro es obligatorio.");
         }
 
-        var summaries = await _invoiceReadRepository.GetInvoiceSummariesAsync(filter, cancellationToken);
+        var summaries = await _invoiceReadRepository.GetResidentInvoicesAsync(residentId, filter, cancellationToken);
         return OperationResult<IReadOnlyCollection<InvoiceSummaryDto>>.Success(summaries);
     }
 }

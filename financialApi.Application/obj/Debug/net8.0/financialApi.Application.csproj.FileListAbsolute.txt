@@ -1,0 +1,16 @@
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\bin\Debug\net8.0\financialApi.Application.deps.json
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\bin\Debug\net8.0\financialApi.Application.dll
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\bin\Debug\net8.0\financialApi.Application.pdb
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\bin\Debug\net8.0\financialApi.Domain.dll
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\bin\Debug\net8.0\financialApi.Domain.pdb
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financialApi.Application.csproj.AssemblyReference.cache
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financialApi.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financialApi.Application.AssemblyInfoInputs.cache
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financialApi.Application.AssemblyInfo.cs
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financialApi.Application.csproj.CoreCompileInputs.cache
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financialApi.Application.sourcelink.json
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financia.BDAB3C7D.Up2Date
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financialApi.Application.dll
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\refint\financialApi.Application.dll
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\financialApi.Application.pdb
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Application\obj\Debug\net8.0\ref\financialApi.Application.dll

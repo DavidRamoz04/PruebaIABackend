@@ -28,5 +28,10 @@ public class InMemoryInvoiceStatusRepository : IInvoiceStatusRepository
         var status = _store.InvoiceStatuses.FirstOrDefault(s => s.Code.Equals(code, System.StringComparison.OrdinalIgnoreCase));
         return Task.FromResult(status is null ? null : InvoiceStatusMappers.ToDomain(status));
     }
-}
+
+    public Task<InvoiceStatus?> GetByIdAsync(Guid invoiceStatusId, CancellationToken cancellationToken = default)
+    {
+        var status = _store.InvoiceStatuses.FirstOrDefault(s => s.InvoiceStatusId == invoiceStatusId);
+        return Task.FromResult(status is null ? null : InvoiceStatusMappers.ToDomain(status));
+    }
 }

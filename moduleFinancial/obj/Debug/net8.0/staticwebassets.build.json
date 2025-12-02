@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "9G8rpbjJu5OE9o9xGG3aPZEgWUiLHEKY8+7VZmiHLyY=",
+  "Source": "financialApi",
+  "BasePath": "_content/financialApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

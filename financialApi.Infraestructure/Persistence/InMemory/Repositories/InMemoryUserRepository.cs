@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -54,6 +55,53 @@ public class InMemoryUserRepository : IUserRepository
             : GetByIdAsync(userData.UserId, cancellationToken);
     }
 
+    public Task<IReadOnlyCollection<UserAccount>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        var users = _store.Users
+            .Select(userData =>
+            {
+                var roleIds = _store.UserRoles
+                    .Where(ur => ur.UserId == userData.UserId)
+                    .Select(ur => ur.RoleId)
+                    .ToHashSet();
+
+                var roles = _store.Roles
+                    .Where(r => roleIds.Contains(r.RoleId))
+                    .Select(RoleMappers.ToDomain)
+                    .ToList();
+
+                return UserMappers.ToDomain(userData, roles);
+            })
+            .ToList();
+
+        return Task.FromResult<IReadOnlyCollection<UserAccount>>(users);
+    }
+
+    public Task<IReadOnlyCollection<UserAccount>> GetByIdsAsync(IEnumerable<Guid> userIds, CancellationToken cancellationToken = default)
+    {
+        var idSet = (userIds ?? Array.Empty<Guid>()).ToHashSet();
+
+        var users = _store.Users
+            .Where(u => idSet.Contains(u.UserId))
+            .Select(userData =>
+            {
+                var roleIds = _store.UserRoles
+                    .Where(ur => ur.UserId == userData.UserId)
+                    .Select(ur => ur.RoleId)
+                    .ToHashSet();
+
+                var roles = _store.Roles
+                    .Where(r => roleIds.Contains(r.RoleId))
+                    .Select(RoleMappers.ToDomain)
+                    .ToList();
+
+                return UserMappers.ToDomain(userData, roles);
+            })
+            .ToList();
+
+        return Task.FromResult<IReadOnlyCollection<UserAccount>>(users);
+    }
+
     public Task AddAsync(UserAccount user, CancellationToken cancellationToken = default)
     {
         _store.Users.Add(UserMappers.ToData(user));
@@ -76,6 +124,13 @@ public class InMemoryUserRepository : IUserRepository
         _store.UserRoles.RemoveAll(ur => ur.UserId == user.UserId);
         _store.UserRoles.AddRange(UserMappers.ToRoleData(user));
 
+        return Task.CompletedTask;
+    }
+
+    public Task DeleteAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        _store.UserRoles.RemoveAll(ur => ur.UserId == userId);
+        _store.Users.RemoveAll(u => u.UserId == userId);
         return Task.CompletedTask;
     }
 }

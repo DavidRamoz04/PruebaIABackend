@@ -1,5 +1,5 @@
-using financialApi.Infraestructure.Persistence.Context;
-using Microsoft.EntityFrameworkCore;
+using financialApi.Application.DependencyInjection;
+using financialApi.Infraestructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,9 +9,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-builder.Services.AddDbContext<DataBaseContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddApplicationServices();
+builder.Services.AddPostgreSqlFinancialInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 

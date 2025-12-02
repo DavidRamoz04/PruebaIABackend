@@ -18,6 +18,7 @@ public class RegisterPaymentUseCase : IRegisterPaymentUseCase
     private readonly IPaymentRepository _paymentRepository;
     private readonly IPaymentMethodRepository _paymentMethodRepository;
     private readonly IInvoiceStatusRepository _invoiceStatusRepository;
+    private readonly IUserRepository _userRepository;
     private readonly IDateTimeProvider _dateTimeProvider;
     private readonly ICurrentUserService _currentUserService;
 
@@ -26,6 +27,7 @@ public class RegisterPaymentUseCase : IRegisterPaymentUseCase
         IPaymentRepository paymentRepository,
         IPaymentMethodRepository paymentMethodRepository,
         IInvoiceStatusRepository invoiceStatusRepository,
+        IUserRepository userRepository,
         IDateTimeProvider dateTimeProvider,
         ICurrentUserService currentUserService)
     {
@@ -33,6 +35,7 @@ public class RegisterPaymentUseCase : IRegisterPaymentUseCase
         _paymentRepository = paymentRepository;
         _paymentMethodRepository = paymentMethodRepository;
         _invoiceStatusRepository = invoiceStatusRepository;
+        _userRepository = userRepository;
         _dateTimeProvider = dateTimeProvider;
         _currentUserService = currentUserService;
     }
@@ -99,7 +102,7 @@ public class RegisterPaymentUseCase : IRegisterPaymentUseCase
             var newTotalPaid = totalPaidBefore + request.Amount;
             var balance = Math.Round(invoice.TotalAmount - newTotalPaid, 2, MidpointRounding.AwayFromZero);
 
-            var currentUserId = _currentUserService.GetCurrentUserId();
+            var currentUserId = await ResolveCurrentUserIdAsync(cancellationToken);
             var payment = Payment.Create(
                 invoice.InvoiceId,
                 request.PaymentDate,
@@ -139,5 +142,17 @@ public class RegisterPaymentUseCase : IRegisterPaymentUseCase
         {
             return OperationResult<RegisterPaymentResponseDto>.Failure(ex.Message);
         }
+    }
+
+    private async Task<Guid?> ResolveCurrentUserIdAsync(CancellationToken cancellationToken)
+    {
+        var currentUserId = _currentUserService.GetCurrentUserId();
+        if (currentUserId is null || currentUserId == Guid.Empty)
+        {
+            return null;
+        }
+
+        var user = await _userRepository.GetByIdAsync(currentUserId.Value, cancellationToken);
+        return user is null ? null : currentUserId;
     }
 }

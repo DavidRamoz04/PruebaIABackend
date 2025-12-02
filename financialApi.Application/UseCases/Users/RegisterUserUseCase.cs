@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using financialApi.Application.Common;
+using financialApi.Application.Constants;
 using financialApi.Application.Models.Requests;
 using financialApi.Application.Models.Responses;
 using financialApi.Application.Repositories;
@@ -16,17 +17,20 @@ public class RegisterUserUseCase : IRegisterUserUseCase
 {
     private readonly IUserRepository _userRepository;
     private readonly IRoleRepository _roleRepository;
+    private readonly IResidentRepository _residentRepository;
     private readonly IPasswordHasher _passwordHasher;
     private readonly IDateTimeProvider _dateTimeProvider;
 
     public RegisterUserUseCase(
         IUserRepository userRepository,
         IRoleRepository roleRepository,
+        IResidentRepository residentRepository,
         IPasswordHasher passwordHasher,
         IDateTimeProvider dateTimeProvider)
     {
         _userRepository = userRepository;
         _roleRepository = roleRepository;
+        _residentRepository = residentRepository;
         _passwordHasher = passwordHasher;
         _dateTimeProvider = dateTimeProvider;
     }
@@ -91,12 +95,58 @@ public class RegisterUserUseCase : IRegisterUserUseCase
 
             await _userRepository.AddAsync(user, cancellationToken);
 
+            Guid? residentId = null;
+            string? residentApartmentCode = null;
+            var hasResidentRole = roles.Any(r => string.Equals(r.Code, RoleCodes.Resident, StringComparison.OrdinalIgnoreCase));
+
+            if (hasResidentRole)
+            {
+                var profile = request.ResidentProfile;
+                if (profile is null)
+                {
+                    await _userRepository.DeleteAsync(user.UserId, cancellationToken);
+                    return OperationResult<RegisterUserResponseDto>.Failure("Los datos del residente son obligatorios para usuarios con rol RESIDENT.");
+                }
+
+                var apartmentExists = await _residentRepository.ApartmentCodeExistsAsync(profile.ApartmentCode, cancellationToken);
+                if (apartmentExists)
+                {
+                    await _userRepository.DeleteAsync(user.UserId, cancellationToken);
+                    return OperationResult<RegisterUserResponseDto>.Failure("El código de apartamento ya está asociado a otro residente.");
+                }
+
+                if (!string.IsNullOrWhiteSpace(profile.DocumentNumber))
+                {
+                    var documentExists = await _residentRepository.DocumentNumberExistsAsync(profile.DocumentNumber, cancellationToken);
+                    if (documentExists)
+                    {
+                        await _userRepository.DeleteAsync(user.UserId, cancellationToken);
+                        return OperationResult<RegisterUserResponseDto>.Failure("El documento ya está registrado para otro residente.");
+                    }
+                }
+
+                try
+                {
+                    var resident = Resident.Create(user.UserId, profile.FullName, profile.ApartmentCode, profile.DocumentNumber, profile.Phone);
+                    await _residentRepository.AddAsync(resident, cancellationToken);
+                    residentId = resident.ResidentId;
+                    residentApartmentCode = resident.ApartmentCode;
+                }
+                catch (DomainException ex)
+                {
+                    await _userRepository.DeleteAsync(user.UserId, cancellationToken);
+                    return OperationResult<RegisterUserResponseDto>.Failure(ex.Message);
+                }
+            }
+
             var response = new RegisterUserResponseDto
             {
                 UserId = user.UserId,
                 Username = user.Username,
                 Email = user.Email,
-                Roles = user.Roles.Select(r => r.Code).ToArray()
+                Roles = user.Roles.Select(r => r.Code).ToArray(),
+                ResidentId = residentId,
+                ResidentApartmentCode = residentApartmentCode
             };
 
             return OperationResult<RegisterUserResponseDto>.Success(response);

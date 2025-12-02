@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "dOVguL2NyRU=",
+  "dgSpecHash": "U4MNzhAj2/0=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\moduleFinancial\\financialApi.csproj",
+  "projectFilePath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\moduleFinancial\\financialApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Ofima\\.nuget\\packages\\microsoft.entityframeworkcore\\8.0.0\\microsoft.entityframeworkcore.8.0.0.nupkg.sha512",
     "C:\\Users\\Ofima\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\8.0.0\\microsoft.entityframeworkcore.abstractions.8.0.0.nupkg.sha512",

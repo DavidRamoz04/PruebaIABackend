@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\moduleFinancial\\financialApi.csproj": {}
+    "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\moduleFinancial\\financialApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj": {
+    "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj",
+        "projectUniqueName": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj",
         "projectName": "financialApi.Application",
-        "projectPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj",
+        "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj",
         "packagesPath": "C:\\Users\\Ofima\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Application\\obj\\",
+        "outputPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -32,11 +32,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj": {
-                "projectPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj"
-              },
-              "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj": {
-                "projectPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj"
+              "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj": {
+                "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj"
               }
             }
           }
@@ -56,6 +53,12 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -76,14 +79,14 @@
         }
       }
     },
-    "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj": {
+    "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj",
         "projectName": "financialApi.Domain",
-        "projectPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj",
+        "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj",
         "packagesPath": "C:\\Users\\Ofima\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Domain\\obj\\",
+        "outputPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -141,14 +144,14 @@
         }
       }
     },
-    "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj": {
+    "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj",
+        "projectUniqueName": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj",
         "projectName": "financialApi.Infraestructure",
-        "projectPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj",
+        "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj",
         "packagesPath": "C:\\Users\\Ofima\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Infraestructure\\obj\\",
+        "outputPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Infraestructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -168,7 +171,14 @@
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
-            "projectReferences": {}
+            "projectReferences": {
+              "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj": {
+                "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj"
+              },
+              "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj": {
+                "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Domain\\financialApi.Domain.csproj"
+              }
+            }
           }
         },
         "warningProperties": {
@@ -188,6 +198,12 @@
           "targetAlias": "net8.0",
           "dependencies": {
             "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
               "version": "[8.0.0, )"
             },
@@ -216,14 +232,14 @@
         }
       }
     },
-    "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\moduleFinancial\\financialApi.csproj": {
+    "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\moduleFinancial\\financialApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\moduleFinancial\\financialApi.csproj",
+        "projectUniqueName": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\moduleFinancial\\financialApi.csproj",
         "projectName": "financialApi",
-        "projectPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\moduleFinancial\\financialApi.csproj",
+        "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\moduleFinancial\\financialApi.csproj",
         "packagesPath": "C:\\Users\\Ofima\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\moduleFinancial\\obj\\",
+        "outputPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\moduleFinancial\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -244,11 +260,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj": {
-                "projectPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj"
+              "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj": {
+                "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Application\\financialApi.Application.csproj"
               },
-              "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj": {
-                "projectPath": "C:\\Users\\Ofima\\source\\repos\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj"
+              "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj": {
+                "projectPath": "C:\\Users\\Ofima\\source\\repos\\DavidRamoz04\\PruebaIABackend\\moduleFinancial\\financialApi.Infraestructure\\financialApi.Infraestructure.csproj"
               }
             }
           }

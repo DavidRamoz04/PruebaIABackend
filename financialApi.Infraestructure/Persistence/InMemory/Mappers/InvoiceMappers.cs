@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using financialApi.Domain.Entities;
+using financialApi.Domain.ValueObjects;
 
 namespace financialApi.Infraestructure.Persistence.InMemory.Mappers;
 
@@ -16,7 +17,7 @@ internal static class InvoiceMappers
             invoice.IssueDate,
             invoice.DueDate,
             invoice.CutoffDate,
-            invoice.TotalAmount,
+            invoice.TotalAmount.Value,
             invoice.Observation,
             invoice.CreatedAt,
             invoice.UpdatedAt);
@@ -28,8 +29,8 @@ internal static class InvoiceMappers
             item.ChargeTypeId,
             item.Description,
             item.Quantity,
-            item.UnitAmount,
-            item.TotalAmount));
+            item.UnitAmount.Value,
+            item.TotalAmount.Value));
 
     public static Invoice ToDomain(InMemoryDataStore.InvoiceData data, IEnumerable<InvoiceItem> items)
         => Invoice.Restore(data.InvoiceId,
@@ -40,7 +41,7 @@ internal static class InvoiceMappers
             data.IssueDate,
             data.DueDate,
             data.CutoffDate,
-            data.TotalAmount,
+            Money.From(data.TotalAmount),
             data.Observation,
             data.CreatedAt,
             data.UpdatedAt,
@@ -52,6 +53,6 @@ internal static class InvoiceMappers
             data.ChargeTypeId,
             data.Description,
             data.Quantity,
-            data.UnitAmount,
-            data.TotalAmount);
+            Money.From(data.UnitAmount),
+            Money.From(data.TotalAmount));
 }

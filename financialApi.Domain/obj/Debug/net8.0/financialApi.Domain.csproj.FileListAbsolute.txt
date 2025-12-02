@@ -1,0 +1,12 @@
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\bin\Debug\net8.0\financialApi.Domain.deps.json
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\bin\Debug\net8.0\financialApi.Domain.dll
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\bin\Debug\net8.0\financialApi.Domain.pdb
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\financialApi.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\financialApi.Domain.AssemblyInfoInputs.cache
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\financialApi.Domain.AssemblyInfo.cs
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\financialApi.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\financialApi.Domain.sourcelink.json
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\financialApi.Domain.dll
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\refint\financialApi.Domain.dll
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\financialApi.Domain.pdb
+C:\Users\Ofima\source\repos\DavidRamoz04\PruebaIABackend\moduleFinancial\financialApi.Domain\obj\Debug\net8.0\ref\financialApi.Domain.dll

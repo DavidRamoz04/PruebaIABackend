@@ -9,4 +9,6 @@ public class RegisterUserResponseDto
     public string Username { get; init; } = string.Empty;
     public string Email { get; init; } = string.Empty;
     public IReadOnlyCollection<string> Roles { get; init; } = Array.Empty<string>();
+    public Guid? ResidentId { get; init; }
+    public string? ResidentApartmentCode { get; init; }
 }
